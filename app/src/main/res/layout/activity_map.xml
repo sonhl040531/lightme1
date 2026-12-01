@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <com.kakao.vectormap.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <Button
+        android:id="@+id/buttonMyLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_button_outline"
+        android:paddingHorizontal="16dp"
+        android:text="@string/lm_btn_my_location"
+        android:textColor="#1B2A4A" />
+
+    <Button
+        android:id="@+id/buttonLogout"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_button_outline"
+        android:paddingHorizontal="16dp"
+        android:text="@string/lm_btn_logout"
+        android:textColor="#1B2A4A" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 가로등 상세 정보 카드: 마커를 누르면 visible -->
+        <LinearLayout
+            android:id="@+id/cardInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/textLampId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#1B2A4A"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textLampStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#1B2A4A" />
+
+            <TextView
+                android:id="@+id/textLampAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#5B6678" />
+
+            <TextView
+                android:id="@+id/textLampYear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#5B6678" />
+
+            <ImageView
+                android:id="@+id/imageReportPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/lm_photo_label"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <!-- 가로등 카드에서만 보임: 120 다산콜센터로 고장 신고 전화 -->
+            <Button
+                android:id="@+id/buttonCallRepair"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_outline"
+                android:text="@string/lm_btn_call_repair"
+                android:textColor="#1B2A4A"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonDeleteReport"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_outline"
+                android:text="@string/lm_btn_delete_report"
+                android:textColor="#D32F2F"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonCloseInfo"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_outline"
+                android:text="@string/lm_btn_close"
+                android:textColor="#1B2A4A" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/buttonReport"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_button_primary"
+            android:text="@string/lm_btn_report"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</FrameLayout>

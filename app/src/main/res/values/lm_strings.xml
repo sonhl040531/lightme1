@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 로그인 -->
+    <string name="lm_login_title">가로등 지도</string>
+    <string name="lm_login_slogan">더 밝은 길, 더 안전한 내일</string>
+    <string name="lm_hint_email">이메일을 입력하세요</string>
+    <string name="lm_hint_password">비밀번호를 입력하세요</string>
+    <string name="lm_btn_login">로그인</string>
+    <string name="lm_or">또는</string>
+    <string name="lm_btn_signup">회원가입</string>
+    <string name="lm_forgot">비밀번호를 잊으셨나요?</string>
+    <string name="lm_login_empty">이메일과 비밀번호를 입력해 주세요.</string>
+    <string name="lm_signup_todo">회원가입은 Firebase 연동 단계에서 구현합니다.</string>
+    <string name="lm_forgot_todo">비밀번호 찾기는 Firebase 연동 단계에서 구현합니다.</string>
+
+    <!-- 지도 -->
+    <string name="lm_btn_my_location">내 위치</string>
+    <string name="lm_btn_report">어두운 길 제보하기</string>
+    <string name="lm_btn_close">닫기</string>
+    <string name="lm_location_denied">위치 권한이 없어 현재 위치를 표시할 수 없습니다.</string>
+    <string name="lm_location_fail">현재 위치를 가져오지 못했습니다.</string>
+    <string name="lm_map_error">지도를 불러오지 못했습니다.</string>
+    <string name="lm_lamp_normal">상태: 정상</string>
+    <string name="lm_lamp_broken">상태: 고장</string>
+
+    <!-- 제보 -->
+    <string name="lm_report_title">어두운 길 제보</string>
+    <string name="lm_pick_guide">제보할 위치를 선택해주세요.</string>
+    <string name="lm_selected_location">선택한 위치</string>
+    <string name="lm_not_selected">지도를 눌러 위치를 선택하세요</string>
+    <string name="lm_btn_next">다음</string>
+    <string name="lm_select_location">제보할 위치를 먼저 선택해 주세요.</string>
+    <string name="lm_report_location">제보 위치</string>
+    <string name="lm_btn_change_location">위치 변경</string>
+    <string name="lm_report_content">제보 내용</string>
+    <string name="lm_hint_content">어둡고 인적이 드문 길의 상황을 적어주세요.</string>
+    <string name="lm_btn_submit">등록하기</string>
+    <string name="lm_content_empty">제보 내용을 입력해 주세요.</string>
+    <string name="lm_coord_format">위도 %1$.5f, 경도 %2$.5f</string>
+    <string name="lm_done_title">제보가 등록되었습니다!</string>
+    <string name="lm_done_sub">소중한 제보가 다른 사용자들에게 도움이 됩니다.</string>
+    <string name="lm_btn_ok">확인</string>
+    <string name="lm_signup_title">회원가입</string>
+    <string name="lm_hint_nickname">닉네임을 입력하세요</string>
+    <string name="lm_hint_password_confirm">비밀번호를 한 번 더 입력하세요</string>
+    <string name="lm_signup_empty">모든 항목을 입력해 주세요.</string>
+    <string name="lm_password_short">비밀번호는 6자 이상이어야 합니다.</string>
+    <string name="lm_password_mismatch">비밀번호가 서로 다릅니다.</string>
+    <string name="lm_signup_success">회원가입이 완료되었습니다.</string>
+    <string name="lm_signup_fail">회원가입에 실패했습니다.</string>
+    <string name="lm_login_fail">이메일 또는 비밀번호가 올바르지 않습니다.</string>
+
+    <!-- 제보 저장 / 어두운 구간 -->
+    <string name="lm_report_fail">제보 등록에 실패했습니다. 네트워크와 Firestore 설정을 확인해 주세요.</string>
+    <string name="lm_report_marker_title">어두운 길 제보</string>
+    <string name="lm_btn_delete_report">제보 삭제</string>
+    <string name="lm_delete_confirm">이 제보를 삭제할까요?</string>
+    <string name="lm_delete_done">제보를 삭제했습니다.</string>
+    <string name="lm_delete_fail">삭제에 실패했습니다.</string>
+    <string name="lm_btn_logout">로그아웃</string>
+    <string name="lm_logout_done">로그아웃되었습니다.</string>
+    <string name="lm_photo_label">사진 (선택)</string>
+    <string name="lm_btn_take_photo">사진 촬영</string>
+    <string name="lm_btn_pick_photo">갤러리에서 선택</string>
+    <string name="lm_photo_none">사진을 추가하면 여기에 미리보기가 보여요</string>
+    <string name="lm_photo_fail">사진을 불러오지 못했습니다.</string>
+    <string name="lm_photo_cancel">사진 선택이 취소되었습니다.</string>
+    <string name="lm_address_loading">주소를 찾는 중…</string>
+    <string name="lm_zoom_in_hint">지도를 확대하면 가로등이 보여요.</string>
+
+    <!-- 고장 신고 -->
+    <string name="lm_btn_call_repair">가로등 고장 신고 (120 다산콜센터)</string>
+</resources>

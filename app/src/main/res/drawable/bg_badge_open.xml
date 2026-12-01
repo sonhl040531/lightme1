@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 처리 상태 배지: 접수 (Shape Drawable) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFF3CD" />
+    <corners android:radius="12dp" />
+</shape>
