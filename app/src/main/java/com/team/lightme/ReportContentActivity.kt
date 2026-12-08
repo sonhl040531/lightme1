@@ -23,17 +23,14 @@ import com.team.lightme.ReportContract.EXTRA_RETURN_RESULT
 import com.team.lightme.databinding.ActivityReportContentBinding
 import java.io.ByteArrayOutputStream
 
-// 제보 내용 입력 화면: 내용 + 사진(선택)을 입력하고 Firestore에 저장
 class ReportContentActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityReportContentBinding
     private var lat = 0.0
     private var lng = 0.0
-    private var address = "" // 위도·경도를 바꾼 주소 (못 찾으면 빈 문자열)
-    private var photoBitmap: Bitmap? = null // 선택한 사진 (없으면 null)
+    private var address = ""
+    private var photoBitmap: Bitmap? = null
 
-    // 위치 변경: 위치 선택 화면에 갔다가 결과(좌표)를 돌려받음
-    // StartActivityForResult : input은 Intent, output은 ActivityResult
     private val locationContract = ActivityResultContracts.StartActivityForResult()
     private val locationCallback = object : ActivityResultCallback<ActivityResult> {
         override fun onActivityResult(result: ActivityResult) {
@@ -41,7 +38,6 @@ class ReportContentActivity : AppCompatActivity() {
                 Toast.makeText(baseContext, "위치 변경 취소", Toast.LENGTH_SHORT).show()
                 return
             }
-            // 위치 선택 화면에서 보낸 좌표를 꺼냄
             val data = result.data ?: return
             lat = data.getDoubleExtra(EXTRA_LAT, lat)
             lng = data.getDoubleExtra(EXTRA_LNG, lng)
@@ -50,7 +46,6 @@ class ReportContentActivity : AppCompatActivity() {
     }
     private val locationLauncher = registerForActivityResult(locationContract, locationCallback)
 
-    // 카메라로 촬영 : TakePicturePreview - output은 촬영한 사진(Bitmap)
     private val takePictureLauncher = registerForActivityResult(
         ActivityResultContracts.TakePicturePreview()
     ) { bitmap: Bitmap? ->
@@ -61,7 +56,6 @@ class ReportContentActivity : AppCompatActivity() {
         }
     }
 
-    // 갤러리에서 선택 : StartActivityForResult - 결과 인텐트의 data에 사진 주소(Uri)가 들어 있음
     private val galleryLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
@@ -72,7 +66,7 @@ class ReportContentActivity : AppCompatActivity() {
         }
         try {
             val option = BitmapFactory.Options()
-            option.inSampleSize = 2 // 크기를 1/2로 줄여서 불러옴
+            option.inSampleSize = 2
             val input = contentResolver.openInputStream(uri)
             val bitmap = BitmapFactory.decodeStream(input, null, option)
             input?.close()
@@ -92,7 +86,6 @@ class ReportContentActivity : AppCompatActivity() {
         binding = ActivityReportContentBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 위치 선택 화면에서 보내준 좌표 추출
         lat = intent.getDoubleExtra(EXTRA_LAT, 0.0)
         lng = intent.getDoubleExtra(EXTRA_LNG, 0.0)
         showLocation()
@@ -107,7 +100,6 @@ class ReportContentActivity : AppCompatActivity() {
             locationLauncher.launch(change)
         }
 
-        // 글자 수 표시 (최대 200자는 XML maxLength)
         binding.editTextContent.doAfterTextChanged { text ->
             binding.textCount.text = "${text?.length ?: 0}/200"
         }
@@ -115,7 +107,6 @@ class ReportContentActivity : AppCompatActivity() {
         binding.buttonTakePhoto.setOnClickListener { takePictureLauncher.launch(null) }
 
         binding.buttonPickPhoto.setOnClickListener {
-            // 암시적 인텐트 : 사진을 고를 수 있는 앱(갤러리)을 실행
             val pick = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             pick.type = "image/*"
             galleryLauncher.launch(pick)
@@ -132,11 +123,9 @@ class ReportContentActivity : AppCompatActivity() {
         }
     }
 
-    // Firestore DarkReports 컬렉션에 제보 저장 (DB 설계서의 필드 구성)
     private fun saveReport(content: String) {
-        binding.buttonSubmit.isEnabled = false // 중복 등록 방지
+        binding.buttonSubmit.isEnabled = false
 
-        // 새 문서를 먼저 만들어서 문서 id를 얻고, 그 id를 제보 객체에도 넣어 둠
         val docRef = db.collection(Report.COLLECTION).document()
         val now = System.currentTimeMillis()
         val report = Report(
@@ -163,7 +152,6 @@ class ReportContentActivity : AppCompatActivity() {
             }
     }
 
-    // 완료 화면으로 이동 (명시적 인텐트에 데이터를 담아서 전달)
     private fun showDone(content: String) {
         val done = Intent(this, ReportDoneActivity::class.java)
         done.putExtra(EXTRA_LAT, lat)
@@ -174,7 +162,6 @@ class ReportContentActivity : AppCompatActivity() {
         finish()
     }
 
-    // 제보 위치를 주소로 표시 (못 찾으면 위도·경도)
     private fun showLocation() {
         address = ""
         binding.textLocation.setText(R.string.lm_address_loading)
@@ -193,8 +180,6 @@ class ReportContentActivity : AppCompatActivity() {
         binding.ivPreview.setImageBitmap(bitmap)
     }
 
-    // 사진을 작게 줄여(가로·세로 최대 640px) JPEG로 압축한 뒤 문자열(Base64)로 바꿈
-    // → Firestore 문서 한 개의 크기 제한(1MB)을 넘지 않도록 함. 사진이 없으면 null
     private fun photoToString(): String? {
         val src = photoBitmap ?: return null
         val max = 640f

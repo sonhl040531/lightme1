@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 카카오 디벨로퍼스의 '네이티브 앱 키'. GitHub 공개 저장소에는 올리지 마세요. -->
     <string name="kakao_native_app_key">725ad6fe090f775ead5ff0be8b6e6227</string>
 </resources>

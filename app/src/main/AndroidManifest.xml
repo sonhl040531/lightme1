@@ -14,7 +14,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Lightme">
 
-        <!-- 시작 화면: 로그인 (MAIN + LAUNCHER) -->
         <activity
 
             android:name=".MainActivity"

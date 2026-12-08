@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 로그인 -->
     <string name="lm_login_title">가로등 지도</string>
     <string name="lm_login_slogan">더 밝은 길, 더 안전한 내일</string>
     <string name="lm_hint_email">이메일을 입력하세요</string>
@@ -13,7 +12,6 @@
     <string name="lm_signup_todo">회원가입은 Firebase 연동 단계에서 구현합니다.</string>
     <string name="lm_forgot_todo">비밀번호 찾기는 Firebase 연동 단계에서 구현합니다.</string>
 
-    <!-- 지도 -->
     <string name="lm_btn_my_location">내 위치</string>
     <string name="lm_btn_report">어두운 길 제보하기</string>
     <string name="lm_btn_close">닫기</string>
@@ -23,7 +21,6 @@
     <string name="lm_lamp_normal">상태: 정상</string>
     <string name="lm_lamp_broken">상태: 고장</string>
 
-    <!-- 제보 -->
     <string name="lm_report_title">어두운 길 제보</string>
     <string name="lm_pick_guide">제보할 위치를 선택해주세요.</string>
     <string name="lm_selected_location">선택한 위치</string>
@@ -50,7 +47,6 @@
     <string name="lm_signup_fail">회원가입에 실패했습니다.</string>
     <string name="lm_login_fail">이메일 또는 비밀번호가 올바르지 않습니다.</string>
 
-    <!-- 제보 저장 / 어두운 구간 -->
     <string name="lm_report_fail">제보 등록에 실패했습니다. 네트워크와 Firestore 설정을 확인해 주세요.</string>
     <string name="lm_report_marker_title">어두운 길 제보</string>
     <string name="lm_btn_delete_report">제보 삭제</string>
@@ -68,6 +64,5 @@
     <string name="lm_address_loading">주소를 찾는 중…</string>
     <string name="lm_zoom_in_hint">지도를 확대하면 가로등이 보여요.</string>
 
-    <!-- 고장 신고 -->
     <string name="lm_btn_call_repair">가로등 고장 신고 (120 다산콜센터)</string>
 </resources>

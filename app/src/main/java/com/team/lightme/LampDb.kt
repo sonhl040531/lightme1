@@ -6,10 +6,6 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.util.Log
 
-// 공공데이터 보안등(서울 강동구·동대문구) CSV를 SQLite에 넣어두고, 지도 주변 가로등만 꺼내 쓰는 DB
-// - 앱을 처음 실행할 때 assets/lamps.csv를 읽어 한 번만 저장 (onCreate)
-// - 이후에는 지도 중심 주변의 가로등만 조회
-// - 객체는 MyApp에서 하나만 만들어 MyApp.lampDb 로 사용
 class LampDb(private val context: Context) : SQLiteOpenHelper(context, "lamps.db", null, 1) {
 
     companion object {
@@ -31,14 +27,12 @@ class LampDb(private val context: Context) : SQLiteOpenHelper(context, "lamps.db
         onCreate(db)
     }
 
-    // assets/lamps.csv → DB
-    // 1만 줄을 한 줄씩 따로 저장하면 느리므로 트랜잭션 하나로 묶어서 한 번에 저장
     private fun importCsv(db: SQLiteDatabase) {
         var count = 0
         db.beginTransaction()
         try {
             val lines = context.assets.open("lamps.csv").bufferedReader().readLines()
-            for (i in 1 until lines.size) { // 0번 줄은 제목 줄이라 건너뜀
+            for (i in 1 until lines.size) {
                 val col = lines[i].split(",")
                 if (col.size < 5) continue
 
@@ -60,7 +54,6 @@ class LampDb(private val context: Context) : SQLiteOpenHelper(context, "lamps.db
         Log.d("lampdb", "가로등 $count 개 저장")
     }
 
-    // 지도 중심(lat, lng) 주변 사각형 범위(위아래 dLat, 좌우 dLng)의 가로등 조회 (최대 limit 개)
     fun findAround(lat: Double, lng: Double, dLat: Double, dLng: Double, limit: Int): List<Lamp> {
         val result = mutableListOf<Lamp>()
         val sql = "SELECT id, name, lat, lng, address, info, broken FROM $TABLE " +

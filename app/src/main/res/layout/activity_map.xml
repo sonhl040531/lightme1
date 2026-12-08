@@ -38,7 +38,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- 가로등 상세 정보 카드: 마커를 누르면 visible -->
         <LinearLayout
             android:id="@+id/cardInfo"
             android:layout_width="match_parent"
@@ -87,7 +86,6 @@
                 android:scaleType="centerCrop"
                 android:visibility="gone" />
 
-            <!-- 가로등 카드에서만 보임: 120 다산콜센터로 고장 신고 전화 -->
             <Button
                 android:id="@+id/buttonCallRepair"
                 android:layout_width="match_parent"
